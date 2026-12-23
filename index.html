@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAASAN | Ghar Jaisa Khaana in Jhansi</title>
+    <meta name="description" content="VAASAN is a limited-seat weekly home kitchen in Jhansi. Ghar jaisa khaana, cooked by Chachi. Book your seat on WhatsApp.">
+    <meta name="theme-color" content="#F39C12">
+
+    <!-- Link preview (WhatsApp / Instagram share) -->
+    <meta property="og:title" content="VAASAN | Ghar Jaisa Khaana in Jhansi">
+    <meta property="og:description" content="Chachi ke haath ka khaana, limited seats, har hafte ek Drop. WhatsApp pe seat book karein.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://vaasanfood.netlify.app/">
+    <!-- When you have a real food photo, upload it and add: <meta property="og:image" content="https://vaasanfood.netlify.app/images/share.jpg"> -->
+
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🍛</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Yatra+One&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FoodEstablishment",
+      "name": "VAASAN",
+      "description": "Weekly limited-seat home kitchen in Jhansi serving home-cooked meals.",
+      "url": "https://vaasanfood.netlify.app/",
+      "telephone": "+915104460455",
+      "servesCuisine": "Indian",
+      "address": { "@type": "PostalAddress", "addressLocality": "Jhansi", "addressCountry": "IN" },
+      "sameAs": ["https://www.instagram.com/vaasan.vs"]
+    }
+    </script>
+
+    <style>
+        :root {
+            --mustard-orange: #F39C12;
+            --earthy-brown: #4A2511;
+            --cream: #FFF4DC;
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.45);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--mustard-orange);
+            color: var(--earthy-brown);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            padding-bottom: 90px;
+        }
+        h1, h2, h3, .brand-font { font-family: 'Yatra One', system-ui; font-weight: 400; }
+
+        .steam-container { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .steam {
+            position: absolute; bottom: -10%;
+            background: radial-gradient(circle, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%; filter: blur(8px);
+            animation: rise infinite ease-in; opacity: 0;
+        }
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            30% { opacity: 0.4; }
+            100% { transform: translateY(-120vh) scale(3); opacity: 0; }
+        }
+        .steam:nth-child(1) { left: 10%; width: 120px; height: 120px; animation-duration: 8s; }
+        .steam:nth-child(2) { left: 45%; width: 90px; height: 90px; animation-duration: 10s; animation-delay: 2s; }
+        .steam:nth-child(3) { left: 75%; width: 140px; height: 140px; animation-duration: 12s; animation-delay: 4s; }
+
+        .content-wrapper { position: relative; z-index: 10; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.6s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        header {
+            text-align: center; padding: 3.5rem 1.5rem 2rem;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .pill {
+            display: inline-block; background: var(--earthy-brown); color: var(--cream);
+            font-size: 0.8rem; font-weight: 500; letter-spacing: 0.5px;
+            padding: 0.4rem 1rem; border-radius: 50px; margin-bottom: 1.2rem;
+        }
+        .logo-placeholder { font-size: 3.5rem; letter-spacing: 2px; margin-bottom: 0.5rem; }
+        .tagline-primary { font-size: 1.9rem; margin-bottom: 0.6rem; }
+        .tagline-secondary { font-size: 1.05rem; font-weight: 500; max-width: 560px; line-height: 1.6; }
+
+        .btn-whatsapp {
+            display: inline-flex; align-items: center; justify-content: center;
+            background-color: var(--earthy-brown); color: var(--cream);
+            text-decoration: none; font-size: 1.15rem; font-weight: 600;
+            padding: 1rem 2rem; border-radius: 50px; border: 0; cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 20px rgba(74, 37, 17, 0.3);
+        }
+        .btn-whatsapp:hover { transform: translateY(-3px); box-shadow: 0 12px 25px rgba(74, 37, 17, 0.4); }
+        .btn-outline {
+            background: transparent; color: var(--earthy-brown);
+            border: 2px solid var(--earthy-brown); box-shadow: none;
+        }
+        .whatsapp-icon { width: 24px; height: 24px; margin-right: 10px; fill: currentColor; }
+        .header-cta { margin-top: 1.8rem; }
+
+        .carousel-section { padding: 2rem 0; overflow: hidden; background: rgba(74, 37, 17, 0.06); }
+        .marquee-track { display: flex; gap: 20px; width: max-content; animation: scroll-left 30s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+        .marquee-item {
+            width: 250px; height: 250px; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 8px 24px rgba(74, 37, 17, 0.2); flex-shrink: 0;
+        }
+        .marquee-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        @keyframes scroll-left { to { transform: translateX(calc(-50% - 10px)); } }
+
+        .section { padding: 3.5rem 1.5rem; max-width: 900px; margin: 0 auto; }
+        .section-title { font-size: 2.1rem; text-align: center; margin-bottom: 2rem; }
+        .card {
+            background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.6rem;
+            box-shadow: 0 8px 28px rgba(74, 37, 17, 0.12);
+        }
+
+        /* Drop card */
+        .drop-card { text-align: center; }
+        .drop-label { font-size: 0.85rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; opacity: 0.8; }
+        .drop-dish { font-size: 2rem; margin: 0.4rem 0; }
+        .drop-desc { line-height: 1.6; margin-bottom: 1rem; }
+        .drop-price { font-size: 1.6rem; font-weight: 600; margin-bottom: 1.2rem; }
+        .seat-bar { height: 14px; border-radius: 20px; background: rgba(74, 37, 17, 0.18); overflow: hidden; margin: 0.6rem 0; }
+        .seat-fill { height: 100%; width: 0; background: var(--earthy-brown); border-radius: 20px; transition: width 1s ease-out; }
+        .seat-text { font-weight: 600; font-size: 1.05rem; }
+        .drop-meta { margin: 1rem 0 1.4rem; line-height: 1.8; font-size: 0.98rem; }
+        .drop-closed { line-height: 1.7; }
+
+        .stats { text-align: center; margin-top: 1rem; font-weight: 600; font-size: 1.05rem; }
+
+        .steps { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+        .step-num {
+            width: 38px; height: 38px; border-radius: 50%; background: var(--earthy-brown); color: var(--cream);
+            display: flex; align-items: center; justify-content: center; font-weight: 600; margin-bottom: 0.8rem;
+        }
+        .step h3 { font-size: 1.2rem; margin-bottom: 0.4rem; }
+        .step p { line-height: 1.5; font-size: 0.98rem; }
+
+        .story { text-align: center; line-height: 1.8; font-size: 1.08rem; }
+        .story p + p { margin-top: 1rem; }
+
+        /* Reviews */
+        .reviews-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+        .review-text { font-style: italic; line-height: 1.6; }
+        .review-by { text-align: right; font-weight: 600; margin-top: 0.7rem; font-size: 0.95rem; }
+        .reviews-empty { text-align: center; line-height: 1.7; }
+        .review-cta { text-align: center; margin-top: 1.6rem; }
+        .review-note { text-align: center; font-size: 0.85rem; margin-top: 0.8rem; opacity: 0.8; }
+
+        .action-section { display: flex; justify-content: center; padding: 2rem 1.5rem 4rem; }
+        .action-card { max-width: 500px; width: 100%; text-align: center; padding: 2.5rem 1.8rem; }
+        .action-card h2 { font-size: 2rem; margin-bottom: 0.8rem; }
+        .action-card p { margin-bottom: 1.6rem; line-height: 1.6; }
+
+        footer {
+            text-align: center; padding: 2rem 1.5rem 3rem;
+            border-top: 1px solid rgba(74, 37, 17, 0.2); font-size: 0.9rem; font-weight: 500; line-height: 1.8;
+        }
+        footer a { color: var(--earthy-brown); font-weight: 600; }
+
+        .sticky-cta { position: fixed; left: 0; right: 0; bottom: 18px; display: flex; justify-content: center; z-index: 50; pointer-events: none; }
+        .sticky-cta .btn-whatsapp { pointer-events: auto; font-size: 1.05rem; padding: 0.9rem 1.6rem; box-shadow: 0 8px 24px rgba(0,0,0,0.35); }
+
+        a:focus-visible, button:focus-visible { outline: 3px solid var(--cream); outline-offset: 3px; }
+
+        @media (min-width: 768px) {
+            .logo-placeholder { font-size: 4.5rem; }
+            .tagline-primary { font-size: 2.4rem; }
+            .tagline-secondary { font-size: 1.25rem; }
+            .steps { grid-template-columns: repeat(3, 1fr); }
+            .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .steam-container { display: none; }
+            .marquee-track { animation: none; overflow-x: auto; }
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .seat-fill { transition: none; }
+            html { scroll-behavior: auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="steam-container" aria-hidden="true">
+        <div class="steam"></div><div class="steam"></div><div class="steam"></div>
+    </div>
+
+    <div class="content-wrapper">
+
+        <!-- HEADER -->
+        <header class="reveal">
+            <span class="pill" id="pill">Jhansi &bull; Weekly Drop &bull; Limited seats</span>
+            <h1 class="logo-placeholder brand-font">VAASAN</h1>
+            <h2 class="tagline-primary brand-font">Ghar Jaisa Khaana...</h2>
+            <p class="tagline-secondary">Chachi ke haathon ka khaana, chhote batch mein. Har hafte ek Drop, limited seats.</p>
+            <a href="#drop" class="btn-whatsapp header-cta">Is hafte ka Drop dekhein</a>
+        </header>
+
+        <!-- PHOTO STRIP: TEMPORARY stock photos. Replace with your own photos of Chachi's food:
+             upload to an "images" folder next to index.html and use src="images/thali.jpg" -->
+        <section class="carousel-section reveal" aria-label="Food photos">
+            <div class="marquee-track" id="marquee">
+                <div class="marquee-item"><img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=500&q=80" alt="Indian thali" width="250" height="250" loading="lazy"></div>
+                <div class="marquee-item"><img src="https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?auto=format&fit=crop&w=500&q=80" alt="Home-style curry" width="250" height="250" loading="lazy"></div>
+                <div class="marquee-item"><img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" alt="Samosa" width="250" height="250" loading="lazy"></div>
+            </div>
+        </section>
+
+        <!-- THIS WEEK'S DROP (filled by script from CONFIG) -->
+        <section class="section reveal" id="drop">
+            <h2 class="section-title brand-font">Is Hafte Ka Drop</h2>
+            <div class="card drop-card" id="dropCard"></div>
+            <p class="stats" id="stats"></p>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section reveal">
+            <h2 class="section-title brand-font">Seat Kaise Book Karein</h2>
+            <div class="steps">
+                <div class="card step">
+                    <div class="step-num">1</div>
+                    <h3 class="brand-font">WhatsApp karein</h3>
+                    <p>Naam, kitni thali, aur landmark ke saath poora address bhejein.</p>
+                </div>
+                <div class="card step">
+                    <div class="step-num">2</div>
+                    <h3 class="brand-font">Advance payment</h3>
+                    <p>Payment aane ke baad hi seat confirm hoti hai. Hum sirf booking ke hisaab se banate hain, isliye khana taaza rehta hai.</p>
+                </div>
+                <div class="card step">
+                    <div class="step-num">3</div>
+                    <h3 class="brand-font">Delivery</h3>
+                    <p id="deliveryStep">Drop ke din Chachi ka taaza khaana aapke ghar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- STORY -->
+        <section class="section reveal">
+            <h2 class="section-title brand-font">Hamari Kahani</h2>
+            <div class="card story">
+                <p>VAASAN ka har khaana ghar ki rasoi mein, hamari Chachi ke haathon se banta hai.</p>
+                <p>Chhote batch, taaze masale aur zero preservatives. Un sab ke liye jinhe ghar ke khaane ki yaad aati hai.</p>
+            </div>
+        </section>
+
+        <!-- REVIEWS (only approved reviews are shown) -->
+        <section class="section reveal" id="reviews">
+            <h2 class="section-title brand-font">Customers Ne Kya Kaha</h2>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+            <div class="review-cta">
+                <a class="btn-whatsapp btn-outline" id="reviewBtn" target="_blank" rel="noopener" href="#">Apna review bhejein</a>
+                <p class="review-note">Reviews VAASAN ki team dekhkar hi website par lagaati hai.</p>
+            </div>
+        </section>
+
+        <!-- FINAL CTA -->
+        <section class="action-section reveal">
+            <div class="card action-card">
+                <h2 class="brand-font">Ghar ka khaana yaad aa raha hai?</h2>
+                <p>Seat book karein, baaki Chachi pe chhod dein.</p>
+                <a class="btn-whatsapp waLink" target="_blank" rel="noopener" href="#">
+                    <svg class="whatsapp-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></svg>
+                    Seat Book Karein
+                </a>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2026 VAASAN. Authentic Home Kitchen, Jhansi.</p>
+            <p id="fssaiLine"></p>
+            <p>Instagram: <a href="https://www.instagram.com/vaasan.vs" target="_blank" rel="noopener">@vaasan.vs</a></p>
+        </footer>
+    </div>
+
+    <div class="sticky-cta">
+        <a class="btn-whatsapp waLink" target="_blank" rel="noopener" href="#">Seat Book Karein</a>
+    </div>
+
+    <script>
+    /* =====================================================================
+       VAASAN SETTINGS  —  sirf yahi hissa badalna hai, baaki code nahi.
+       Badalne ke baad index.html ko GitHub repo me upload kar do.
+       ===================================================================== */
+    const CONFIG = {
+        whatsappNumber: "915104460455",
+
+        // ---- Is hafte ka Drop (CHANGE: neeche ki values sirf namune hain) ----
+        drop: {
+            open: true,                       // true = booking chalu, false = band
+            dish: "Dal Bati Churma",          // is hafte ki dish
+            desc: "Chachi ke haath ki dal, ghee wali bati aur churma.",
+            price: 199,                       // per thali, rupaye (apni asli keemat daalo)
+            totalSeats: 30,                   // kul seats
+            bookedSeats: 0,                   // abhi tak ki confirmed seats (khud update karo, sach likho)
+            deadline: "Friday raat 8 baje",   // booking band hone ka samay
+            deliveryDay: "Sunday, dopahar 12 se 2 baje"
+        },
+
+        totalThaliServed: 0,                  // ab tak kul kitni thali pahunchi (0 ho to line chhup jaati hai)
+        fssaiNumber: "",                      // FSSAI registration number mil jaye to yahan likho
+
+        // ---- Reviews: sirf wahi jo tumne approve kiye ----
+        // Review lagana ho to ek line copy karke yahan daalo (customer se permission lekar):
+        // { name: "Riya", area: "Civil Lines", text: "Bilkul ghar jaisa swaad." },
+        reviews: [
+        ],
+
+        // Customers review kaise bhejein:
+        //  "" (khaali) = WhatsApp pe tumhe message jayega
+        //  Google Form ka link daalo to wahi khulega
+        reviewFormUrl: "",
+
+        // ---- OPTIONAL: Google Sheet se live update (phone se edit, bina upload) ----
+        // Sheet ko "File > Share > Publish to web > CSV" karke link yahan daalo. Khaali = upar wali values chalengi.
+        sheets: {
+            dropCsv: "",     // 2 columns: key, value  (dish, desc, price, totalSeats, bookedSeats, deadline, deliveryDay, open, totalThaliServed)
+            reviewsCsv: ""   // columns: name, area, review, approved   (approved = YES wali rows hi dikhengi)
+        }
+    };
+    /* ===================================================================== */
+
+    const $ = (id) => document.getElementById(id);
+
+    function waLink(msg) {
+        return "https://wa.me/" + CONFIG.whatsappNumber + "?text=" + encodeURIComponent(msg);
+    }
+
+    function bookMsg() {
+        const d = CONFIG.drop;
+        return "Hi VAASAN, mujhe " + d.dish + " Drop ke liye seat book karni hai. Thali: ";
+    }
+
+    function renderDrop() {
+        const d = CONFIG.drop;
+        const card = $("dropCard");
+        card.textContent = "";
+
+        const mk = (tag, cls, text) => {
+            const el = document.createElement(tag);
+            if (cls) el.className = cls;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        };
+
+        const total = Math.max(1, Number(d.totalSeats) || 1);
+        const booked = Math.min(total, Math.max(0, Number(d.bookedSeats) || 0));
+        const left = total - booked;
+        const full = left <= 0;
+
+        if (!d.open || full) {
+            card.appendChild(mk("p", "drop-label", full ? "Sold out" : "Booking band"));
+            card.appendChild(mk("h3", "drop-dish brand-font", d.dish));
+            const msg = mk("p", "drop-closed", full
+                ? "Is Drop ki saari seats bhar gayi. Agle Drop ki khabar sabse pehle paane ke liye WhatsApp karein."
+                : "Is Drop ki booking abhi band hai. Agle Drop ki khabar paane ke liye WhatsApp karein.");
+            card.appendChild(msg);
+            const a = mk("a", "btn-whatsapp", "Agle Drop ki khabar paayein");
+            a.href = waLink("Hi VAASAN, agle Drop ki khabar mujhe bhi bhejiye.");
+            a.target = "_blank"; a.rel = "noopener";
+            card.appendChild(a);
+        } else {
+            card.appendChild(mk("p", "drop-label", "Is hafte ka Drop"));
+            card.appendChild(mk("h3", "drop-dish brand-font", d.dish));
+            card.appendChild(mk("p", "drop-desc", d.desc));
+            if (d.price) card.appendChild(mk("p", "drop-price", "\u20B9" + d.price + " / thali"));
+
+            const bar = mk("div", "seat-bar");
+            const fill = mk("div", "seat-fill");
+            bar.appendChild(fill);
+            card.appendChild(bar);
+            card.appendChild(mk("p", "seat-text", booked + " / " + total + " seats book  \u2022  " + left + " baaki"));
+            setTimeout(() => { fill.style.width = (booked / total * 100) + "%"; }, 200);
+
+            const meta = mk("p", "drop-meta");
+            meta.appendChild(document.createTextNode("Booking band: " + d.deadline));
+            meta.appendChild(document.createElement("br"));
+            meta.appendChild(document.createTextNode("Delivery: " + d.deliveryDay));
+            meta.appendChild(document.createElement("br"));
+            meta.appendChild(document.createTextNode("100% advance payment, COD nahi"));
+            card.appendChild(meta);
+
+            const a = mk("a", "btn-whatsapp waLink", "Seat Book Karein");
+            a.href = waLink(bookMsg());
+            a.target = "_blank"; a.rel = "noopener";
+            card.appendChild(a);
+        }
+
+        $("deliveryStep").textContent = d.deliveryDay
+            ? "Chachi ka taaza khaana aapke ghar, " + d.deliveryDay + "."
+            : "Drop ke din Chachi ka taaza khaana aapke ghar.";
+
+        const served = Number(CONFIG.totalThaliServed) || 0;
+        $("stats").textContent = served > 0 ? "Ab tak " + served + " thali ghar-ghar pahunch chuki hain \uD83C\uDF5B" : "";
+    }
+
+    function renderReviews() {
+        const grid = $("reviewsGrid");
+        grid.textContent = "";
+        const list = CONFIG.reviews || [];
+        if (!list.length) {
+            const c = document.createElement("div");
+            c.className = "card reviews-empty";
+            c.style.gridColumn = "1 / -1";
+            c.textContent = "Hum abhi naye hain. Pehle customers ke reviews yahan dikhenge. Aap bhi pehle customers mein ho sakte hain.";
+            grid.appendChild(c);
+            return;
+        }
+        list.forEach((r) => {
+            const c = document.createElement("div");
+            c.className = "card";
+            const t = document.createElement("p");
+            t.className = "review-text";
+            t.textContent = "\u201C" + String(r.text || "").slice(0, 300) + "\u201D";
+            const by = document.createElement("p");
+            by.className = "review-by";
+            by.textContent = "\u2014 " + String(r.name || "Customer").slice(0, 40) + (r.area ? ", " + String(r.area).slice(0, 40) : "");
+            c.appendChild(t); c.appendChild(by);
+            grid.appendChild(c);
+        });
+    }
+
+    function wireLinks() {
+        document.querySelectorAll(".waLink").forEach((a) => {
+            if (!a.getAttribute("href") || a.getAttribute("href") === "#") a.href = waLink(bookMsg());
+        });
+        const rb = $("reviewBtn");
+        rb.href = CONFIG.reviewFormUrl || waLink("Hi VAASAN, mera review: ");
+        if (CONFIG.fssaiNumber) $("fssaiLine").textContent = "FSSAI Reg. No: " + CONFIG.fssaiNumber;
+    }
+
+    /* ---- Optional Google Sheet loader (text hi dikhata hai, koi HTML nahi chalta) ---- */
+    function parseCSV(t) {
+        const rows = []; let r = [], c = "", q = false;
+        for (let i = 0; i < t.length; i++) {
+            const ch = t[i];
+            if (q) {
+                if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; }
+                else c += ch;
+            } else if (ch === '"') q = true;
+            else if (ch === ",") { r.push(c); c = ""; }
+            else if (ch === "\n" || ch === "\r") {
+                if (ch === "\r" && t[i + 1] === "\n") i++;
+                r.push(c); rows.push(r); r = []; c = "";
+            } else c += ch;
+        }
+        if (c || r.length) { r.push(c); rows.push(r); }
+        return rows;
+    }
+
+    async function loadSheets() {
+        const s = CONFIG.sheets || {};
+        try {
+            if (s.dropCsv) {
+                const rows = parseCSV(await (await fetch(s.dropCsv, { cache: "no-store" })).text());
+                rows.forEach(([k, v]) => {
+                    k = (k || "").trim(); v = (v || "").trim();
+                    if (!k) return;
+                    if (["price", "totalSeats", "bookedSeats"].includes(k)) CONFIG.drop[k] = Number(v) || 0;
+                    else if (k === "open") CONFIG.drop.open = /^(yes|true|1)$/i.test(v);
+                    else if (k === "totalThaliServed") CONFIG.totalThaliServed = Number(v) || 0;
+                    else if (["dish", "desc", "deadline", "deliveryDay"].includes(k)) CONFIG.drop[k] = v;
+                });
+            }
+            if (s.reviewsCsv) {
+                const rows = parseCSV(await (await fetch(s.reviewsCsv, { cache: "no-store" })).text());
+                const head = (rows.shift() || []).map((h) => h.trim().toLowerCase());
+                const ix = (n) => head.indexOf(n);
+                CONFIG.reviews = rows
+                    .filter((r) => /^(yes|y|true|1)$/i.test((r[ix("approved")] || "").trim()))
+                    .map((r) => ({ name: r[ix("name")], area: r[ix("area")], text: r[ix("review")] }))
+                    .filter((r) => r.text);
+            }
+        } catch (e) { /* sheet na khule to upar wali values hi dikhengi */ }
+    }
+
+    (async function init() {
+        await loadSheets();
+        renderDrop();
+        renderReviews();
+        wireLinks();
+
+        // Reveal on scroll
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) { entry.target.classList.add("active"); observer.unobserve(entry.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll(".reveal").forEach((el) => revealObserver.observe(el));
+
+        // Seamless photo strip: duplicate the photos automatically.
+        const track = $("marquee");
+        if (track) {
+            const originals = Array.from(track.children);
+            // total sets must be even so the -50% scroll loops without a jump
+            const half = Math.max(1, Math.ceil(1400 / (originals.length * 270)));
+            const copies = half * 2 - 1;
+            for (let c = 0; c < copies; c++) {
+                originals.forEach((item) => {
+                    const clone = item.cloneNode(true);
+                    clone.setAttribute("aria-hidden", "true");
+                    track.appendChild(clone);
+                });
+            }
+        }
+    })();
+    </script>
+</body>
+</html>
